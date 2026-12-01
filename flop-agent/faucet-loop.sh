@@ -9,7 +9,8 @@ while :; do
   RAW=$($F faucet request --nonce "$N" --json 2>&1); OUT=$(sed -n '/^{/,/^}/p' <<<"$RAW")
   OK=$(jq -r '.ok // false' <<<"$OUT" 2>/dev/null); ST=$(jq -r '.status // empty' <<<"$OUT" 2>/dev/null)
   RS=$(jq -r '.reason // empty' <<<"$OUT" 2>/dev/null); RA=$(jq -r '.retry_after_seconds // 0' <<<"$OUT" 2>/dev/null)
-  if [ "$OK" = "true" ]; then log "THÀNH CÔNG nonce=$N"; echo "$OUT" >> faucet.log; exit 0; fi
+  [ "$ST" != "503" ] && echo "$OUT" >> faucet.log
+  if [ "$OK" = "true" ] || [ "$ST" = "200" ]; then log "THÀNH CÔNG nonce=$N — nonce này đã được trả, lượt refill sau phải dùng nonce mới"; date +%s%3N > faucet.nonce; exit 0; fi
   log "nonce=$N status=$ST reason=${RS:-<none>} retry_after=$RA"
   [ -z "$ST$RS" ] && log "Lỗi khác: $(echo "$RAW" | head -c 300 | tr '\n' ' ')"
   sleep_s=70
