@@ -18,3 +18,5 @@ echo "$OUT" > session-last.json
 J=$(sed -n '/^{/,/^}/p' <<<"$OUT")
 log "cooperative=$(jq -r '.. | .cooperative? // empty' <<<"$J" | head -1) verified_turns=$(jq -r '.. | .verified_turns? // empty' <<<"$J" | head -1) settle_tx=$(jq -r '.. | .settle_tx? // empty' <<<"$J" | head -1) channel=$(jq -r '.. | .channel? // empty | tostring' <<<"$J" | head -1)"
 log "Số dư sau: $(bal)"
+MIN=$(grep -o 'at least [0-9.]* FLOP per turn' <<<"$OUT" | head -1)
+[ -n "$MIN" ] && log "MINER TỪ CHỐI: cần escrow $MIN — đừng chạy lại với miner này"
