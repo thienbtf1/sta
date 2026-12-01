@@ -57,6 +57,8 @@ Script tự xử lý: `faucet_busy` có `reason` → nonce+1; 503 không reason 
 | Faucet trả 200 mà vòng lặp vẫn chạy | JSON thành công **không có** `ok: true` | Coi `status 200` là thành công |
 | Số dư `1000000000000000000` | Đơn vị nhỏ nhất, 18 số lẻ | Chia 1e18 → 1 FLOP |
 | `channel list` lỗi `1006 Abnormal Closure` | WebSocket rớt (mất ~2 phút/lệnh) | Thử lại; `retryable: true` |
+| `session run` với miner `ada-02` (`5GeVBu…2sdWh`, `https://ada-02.trenddddd.com`, qwen/qwen3-14b, 0.8 FLOP) → `ACK_TIMEOUT` | Kênh mở thành công nhưng miner không xác nhận kịp; kênh hết hạn, escrow hoàn (`FORCE_OPEN_EXPIRED`), mất ~0.03 FLOP phí (01/12 21:44–21:59) | Miner do bên thứ ba vận hành, tình trạng thay đổi; thử miner khác hoặc giờ khác. Không cần vá SDK (lỗi "open submission outcome unknown" trong gist vibeman247 không xảy ra khi đặt `FLOP_RPC_TIMEOUT_MS=60000`) |
+| flopscan trả `{"error":"Era-T reader unavailable"}` | Indexer flopscan tạm lỗi | Kiểm tra số dư bằng CLI: `$F --json balance $ADDR` (`reserved` = 0 nghĩa là không còn escrow bị khoá) |
 | **`session run` → HTTP 402, "escrow of at least 3.5 FLOP per turn"** | Miner `5Hmtfq…hj9y` nay đòi escrow ≥ 3.5 FLOP/lượt; 0.9 FLOP bị từ chối, escrow hoàn lại khi kênh hết hạn (mất ~0.06 FLOP phí) | **Chưa giải quyết** — xem dưới |
 
 ## Vấn đề còn mở: escrow tối thiểu 3.5 FLOP
