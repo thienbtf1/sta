@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Chạy ĐÚNG 1 phiên inference nếu số dư đủ. Log: session.log
+. "$(dirname "$0")/env.sh"
+exec 9>session.lock; flock -n 9 || { echo "Đã có phiên khác đang chạy"; exit 1; }
+log(){ echo "[$(TZ=Asia/Saigon date '+%F %T')] $*" | tee -a session.log; }
+bal(){ $F --json balance "$ADDR" 2>&1 | sed -n '/^{/,/^}/p' | jq -r '.free // .balance // .free_flop // empty' ; }
+B=$(bal); log "Số dư trước: $B"
+[ -z "$B" ] && { log "Không đọc được số dư"; exit 1; }
+MAX=$(awk -v b="$B" 'BEGIN{ if (b>=1.03) print 1; else if (b>=0.9) print 0.9; else print 0 }')
+[ "$MAX" = "0" ] && { log "Số dư < 0.9 FLOP, bỏ qua"; exit 2; }
+OPEN=$($F channel list --agent "$ADDR" --include-closed --json 2>&1 | sed -n '/^[{[]/,$p')
+log "Kênh: $(jq -c '[.. | objects | select(has("status")) | .status] | group_by(.) | map({(.[0]):length}) | add' <<<"$OPEN" 2>/dev/null)"
+OUT=$($F session run --miner 5Hmtfq6pvbGLQnjmrcTuQX87anHmXKsS464Y7vAUBBJmhj9y \
+  --endpoint https://edge-01.f.tensormesh.app --model qwen/qwen3-8b \
+  --prompt "Say hello in five words. /no_think" --max-flop "$MAX" --max-tokens 600 \
+  --max-duration 1200 --via force --json 2>&1)
+echo "$OUT" > session-last.json
+J=$(sed -n '/^{/,/^}/p' <<<"$OUT")
+log "cooperative=$(jq -r '.. | .cooperative? // empty' <<<"$J" | head -1) verified_turns=$(jq -r '.. | .verified_turns? // empty' <<<"$J" | head -1) settle_tx=$(jq -r '.. | .settle_tx? // empty' <<<"$J" | head -1) channel=$(jq -r '.. | .channel? // empty | tostring' <<<"$J" | head -1)"
+log "Số dư sau: $(bal)"

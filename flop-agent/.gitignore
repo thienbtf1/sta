@@ -1,0 +1,8 @@
+# KHÔNG BAO GIỜ commit ví / mật khẩu / trạng thái
+wallet.json
+wallet.password
+*.nonce
+*.lock
+*.log
+env.sh
+node_modules/
