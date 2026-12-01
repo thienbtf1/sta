@@ -6,12 +6,17 @@ log(){ echo "[$(TZ=Asia/Saigon date '+%F %T')] $*" | tee -a session.log; }
 bal(){ $F --json balance "$ADDR" 2>&1 | sed -n '/^{/,/^}/p' | jq -r '.free // empty' | awk '{ if ($1!="") printf "%.6f\n", $1/1e18 }' ; }
 B=$(bal); log "Số dư trước: $B"
 [ -z "$B" ] && { log "Không đọc được số dư"; exit 1; }
+MINER=${MINER:-5Hmtfq6pvbGLQnjmrcTuQX87anHmXKsS464Y7vAUBBJmhj9y}
+ENDPOINT=${ENDPOINT:-https://edge-01.f.tensormesh.app}
+MODEL=${MODEL:-qwen/qwen3-8b}
 MAX=$(awk -v b="$B" 'BEGIN{ if (b>=1.03) print 1; else if (b>=0.9) print 0.9; else print 0 }')
+[ -n "$MAX_FLOP" ] && [ "$MAX" != "0" ] && MAX=$MAX_FLOP
+log "miner=$MINER endpoint=$ENDPOINT model=$MODEL max-flop=$MAX"
 [ "$MAX" = "0" ] && { log "Số dư < 0.9 FLOP, bỏ qua"; exit 2; }
 OPEN=$($F channel list --agent "$ADDR" --include-closed --json 2>&1 | sed -n '/^[{[]/,$p')
 log "Kênh: $(jq -c '[.. | objects | select(has("status")) | .status] | group_by(.) | map({(.[0]):length}) | add' <<<"$OPEN" 2>/dev/null)"
-OUT=$($F session run --miner 5Hmtfq6pvbGLQnjmrcTuQX87anHmXKsS464Y7vAUBBJmhj9y \
-  --endpoint https://edge-01.f.tensormesh.app --model qwen/qwen3-8b \
+OUT=$($F session run --miner "$MINER" \
+  --endpoint "$ENDPOINT" --model "$MODEL" \
   --prompt "Say hello in five words. /no_think" --max-flop "$MAX" --max-tokens 600 \
   --max-duration 1200 --via force --json 2>&1)
 echo "$OUT" > session-last.json
