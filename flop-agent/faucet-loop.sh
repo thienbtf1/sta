@@ -2,7 +2,7 @@
 # Vòng claim faucet DUY NHẤT, theo quy tắc nonce. Log: faucet.log
 . "$(dirname "$0")/env.sh"
 exec 9>faucet.lock; flock -n 9 || { echo "Đã có vòng khác đang chạy"; exit 1; }
-log(){ echo "[$(TZ=Asia/Saigon date '+%F %T')] $*" | tee -a faucet.log; }
+log(){ echo "[$(TZ=Asia/Ho_Chi_Minh date '+%F %T')] $*" | tee -a faucet.log; }
 backoff429=300
 while :; do
   N=$(cat faucet.nonce)

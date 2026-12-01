@@ -2,7 +2,7 @@
 # Chạy ĐÚNG 1 phiên inference nếu số dư đủ. Log: session.log
 . "$(dirname "$0")/env.sh"
 exec 9>session.lock; flock -n 9 || { echo "Đã có phiên khác đang chạy"; exit 1; }
-log(){ echo "[$(TZ=Asia/Saigon date '+%F %T')] $*" | tee -a session.log; }
+log(){ echo "[$(TZ=Asia/Ho_Chi_Minh date '+%F %T')] $*" | tee -a session.log; }
 bal(){ $F --json balance "$ADDR" 2>&1 | sed -n '/^{/,/^}/p' | jq -r '.free // empty' | awk '{ if ($1!="") printf "%.6f\n", $1/1e18 }' ; }
 B=$(bal); log "Số dư trước: $B"
 [ -z "$B" ] && { log "Không đọc được số dư"; exit 1; }
