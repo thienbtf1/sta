@@ -19,8 +19,9 @@ while :; do
     case "$RS" in
       nonce_reused|transfer_failed|transfer_preparation_failed) date +%s%3N > faucet.nonce; log "-> nonce mới $(cat faucet.nonce)";;
       faucet_busy) echo $((N+1)) > faucet.nonce; log "-> nonce+1 = $((N+1))";;
-      signing_held|indexer_unavailable|cap|cooldown) sleep_s=$(( RA>70 ? RA : 70 ));;
-      *) : ;;  # 503 không reason: giữ nonce
+      signing_held|indexer_unavailable) sleep_s=$(( RA>70 ? RA : 70 ));;
+      "") : ;;  # 503 không reason: giữ nonce
+      *) log "DỪNG: faucet từ chối (reason=$RS) — giữ nonce, không thử lại tự động"; echo "$OUT" >> faucet.log; exit 4;;
     esac
   fi
   log "chờ ${sleep_s}s"; sleep "$sleep_s"
