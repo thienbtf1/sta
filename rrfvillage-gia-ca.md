@@ -93,6 +93,9 @@ Giả định: 1 hạt → 1 nông sản. **Trồng mỗi cây tốn 1 năng lư
 | Carrot Flour | 5×48 + 39 | 279 |
 | Rice Flour | 5×48 + 39 | 279 |
 | Cow Feed | 2×43 + 2 rau×52 + 3 NL×13 | 229 |
+| Milk (Sữa bò) | 1 Cow Feed + 2 NL cho ăn (26) | 255 |
+
+*Milk: giả định 1 lần cho ăn = 1 Cow Feed → 1 sữa; chưa tính tiền mua bò, năng lượng thu sữa (nếu có). Cần xác nhận.*
 
 ## 7. Delivery Orders (ví dụ 2026-12-11 18:40, giới hạn 8 chuyến/ngày)
 
