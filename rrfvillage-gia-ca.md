@@ -2,6 +2,9 @@
 
 Ghi lại từ ảnh chụp màn hình ngày 2026-12-11 (18:26). Số liệu có thể thay đổi theo bản cập nhật game.
 
+> **Quy tắc chung:** mọi số liệu công thức (nguyên liệu + năng lượng) là cho **1 phần**.
+> Làm N phần thì nhân N cả nguyên liệu lẫn năng lượng (2 phần = x2 năng lượng, x2 vật phẩm).
+
 ## 1. Farm Store – Hạt giống (SEEDS · 12 loại)
 
 | Hạt giống | Giá mua (coin) | Cấp mở khóa |
@@ -27,7 +30,8 @@ Các tab khác trong store: Trees, Animals, Buildings, Tools, Lands (chưa có s
 
 ## 2. Windmill (Cối xay gió) – Xay bột
 
-Mỗi lần xay tốn **3 năng lượng** (⚡). Hàng đợi tối đa 5 mẻ.
+Mỗi mẻ (1 phần bột) tốn **3 năng lượng** (⚡) + 5 nông sản. Hàng đợi tối đa 5 mẻ.
+Ví dụ: 2 Wheat Flour = 10 Wheat + 6 năng lượng; 5 Wheat Flour = 25 Wheat + 15 năng lượng.
 
 | Công thức | Nguyên liệu | Thời gian |
 |---|---|---|
