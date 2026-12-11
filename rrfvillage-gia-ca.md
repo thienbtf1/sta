@@ -95,7 +95,7 @@ Giả định: 1 hạt → 1 nông sản. **Trồng mỗi cây tốn 1 năng lư
 | Cow Feed | 2×43 + 2 rau×52 + 3 NL×13 | 229 |
 | Milk (Sữa bò) | 1 Cow Feed + 2 NL cho ăn (26) | 255 |
 
-*Milk: giả định 1 lần cho ăn = 1 Cow Feed → 1 sữa; chưa tính tiền mua bò, năng lượng thu sữa (nếu có). Cần xác nhận.*
+*Milk: 1 lần cho ăn = 1 bịch Cow Feed + 2 NL → tính 1 sữa (thực tế đôi khi ra 2–3 do may mắn, nhưng quy ước tính 1). Chưa tính tiền mua bò.*
 
 ## 7. Delivery Orders (ví dụ 2026-12-11 18:40, giới hạn 8 chuyến/ngày)
 
