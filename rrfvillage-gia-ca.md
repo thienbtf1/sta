@@ -97,6 +97,16 @@ Giả định: 1 hạt → 1 nông sản. **Trồng mỗi cây tốn 1 năng lư
 
 *Milk: 1 lần cho ăn = 1 bịch Cow Feed + 2 NL → tính 1 sữa (thực tế đôi khi ra 2–3 do may mắn, nhưng quy ước tính 1). Chưa tính tiền mua bò.*
 
+## 6b. Dairy (Lò sữa) – Lv 1 (lên cấp cần Reach Lv 14), hàng đợi 2 slot
+
+| Sản phẩm | Nguyên liệu (1 phần) | Thời gian | NL | Giá bán | Mở khóa |
+|---|---|---|---|---|---|
+| Cream (Kem) | 2 Milk | 8 phút | 3 | 260 | Dairy Lv 1 |
+| Butter (Bơ) | chưa có số liệu | ? | ? | 420 | Dairy Lv 2 |
+| Cheese (Phô mai) | chưa có số liệu | ? | ? | 565 | Dairy Lv 3 |
+
+Giá vốn Cream = 2×255 (sữa) + 3 NL×13 = **549 gold** → bán 260 = **lỗ ~289/phần** (chỉ nên làm để giao order nếu thưởng cao).
+
 ## 7. Delivery Orders (ví dụ 2026-12-11 18:40, giới hạn 8 chuyến/ngày)
 
 | Order | Yêu cầu | Giá vốn | Thưởng | Lãi |
