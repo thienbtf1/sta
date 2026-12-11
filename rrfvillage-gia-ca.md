@@ -72,6 +72,8 @@ Năng lượng craft tính **theo từng phần**: 3 năng lượng × số lư�
 
 ## 5. Năng lượng & chăm sóc
 
+- **Tỷ giá tiền tệ: 1 Rokie (tiền rút được) = 4 coin/gold (tiền không rút được)** → 1 coin = 0.25 Rokie.
+
 - Giá năng lượng: **67 năng lượng = 871 gold → 13 gold / 1 năng lượng**.
 - Cho bò ăn: **2 năng lượng / lần**.
 - Rau lá xanh ≈ 4 năng lượng ≈ 52 gold / rau.
