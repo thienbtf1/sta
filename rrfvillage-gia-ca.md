@@ -69,3 +69,31 @@ Năng lượng craft tính **theo từng phần**: 3 năng lượng × số lư�
 - Kho (barn): 32/75
 - Wheat: 76–78, rau lá xanh: 7, Wheat Seeds trong kho: 46
 - Windmill đang xay Wheat Flour (4/5)
+
+## 5. Năng lượng & chăm sóc
+
+- Giá năng lượng: **67 năng lượng = 871 gold → 13 gold / 1 năng lượng**.
+- Cho bò ăn: **2 năng lượng / lần**.
+- Rau lá xanh ≈ 4 năng lượng ≈ 52 gold / rau.
+
+## 6. Giá vốn quy đổi ra gold (1 phần)
+
+Giả định: 1 hạt → 1 nông sản, chưa tính năng lượng trồng/thu hoạch (chưa có số liệu).
+
+| Vật phẩm | Cách tính | Giá vốn (gold) |
+|---|---|---|
+| Wheat | 1 hạt 30 | 30 |
+| Carrot | 1 hạt 35 (bán ra được 49) | 35 |
+| Rice | 1 hạt 35 | 35 |
+| Wheat Flour | 5×30 + 3 NL×13 | 189 |
+| Carrot Flour | 5×35 + 39 | 214 |
+| Rice Flour | 5×35 + 39 | 214 |
+| Cow Feed | 2×30 + 2 rau×52 + 3 NL×13 | 203 |
+
+## 7. Delivery Orders (ví dụ 2026-12-11 18:40, giới hạn 8 chuyến/ngày)
+
+| Order | Yêu cầu | Giá vốn | Thưởng | Lãi |
+|---|---|---|---|---|
+| 1 | 2 Carrot Flour + 2 Rice Flour + 3 Wheat Flour | 1,423 | 2,693 gold + 53 XP | **+1,270** |
+| 2 | 18 Wheat + 2 Rice Flour + 3 Wheat Flour | 1,535 | 2,838 gold + 56 XP | **+1,303** |
+| 3 | 18 Wheat + 2 Carrot Flour + 3 Wheat Flour | 1,535 | 2,776 gold + 55 XP | **+1,241** |
