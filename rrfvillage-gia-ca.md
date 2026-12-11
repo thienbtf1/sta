@@ -47,9 +47,14 @@ Mỗi lần craft tốn **3 năng lượng**, số lượng tối đa mỗi lầ
 
 | Công thức | Nguyên liệu (cho 1 phần) |
 |---|---|
-| Cow Feed (Thức ăn bò) | 2 Wheat + 2 rau lá xanh (icon lá xanh) |
+| Cow Feed (Thức ăn bò) | 2 Wheat + 2 rau lá xanh |
 | Chicken Feed (Thức ăn gà) | chưa có số liệu |
 | Pig Feed (Thức ăn heo) | chưa có số liệu |
+
+**Rau lá xanh**: không mua được, rơi ngẫu nhiên khi chặt cây. Quy ước tính: **trung bình 4 năng lượng = 1 rau lá xanh**.
+
+→ Chi phí 1 Cow Feed ≈ 2 Wheat + 2 rau (≈ 8 năng lượng chặt cây) + 3 năng lượng craft = **2 Wheat + ~11 năng lượng**
+(nếu 3 năng lượng craft là tính cho mỗi lần bấm với số lượng 1).
 
 ## 4. Trạng thái tài khoản lúc chụp
 
