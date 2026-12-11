@@ -43,7 +43,7 @@ Mô tả Wheat Flour: "Classic milled wheat. The backbone of every bakery."
 
 ## 3. Feed Factory (Nhà máy thức ăn) – Lv 1
 
-Mỗi lần craft tốn **3 năng lượng**, số lượng tối đa mỗi lần: 5.
+Mỗi phần craft tốn **3 năng lượng** (nhân theo số lượng), số lượng tối đa mỗi lần: 5.
 
 | Công thức | Nguyên liệu (cho 1 phần) |
 |---|---|
@@ -53,8 +53,10 @@ Mỗi lần craft tốn **3 năng lượng**, số lượng tối đa mỗi lầ
 
 **Rau lá xanh**: không mua được, rơi ngẫu nhiên khi chặt cây. Quy ước tính: **trung bình 4 năng lượng = 1 rau lá xanh**.
 
+Năng lượng craft tính **theo từng phần**: 3 năng lượng × số lượng (làm 5 phần = 15 năng lượng).
+
 → Chi phí 1 Cow Feed ≈ 2 Wheat + 2 rau (≈ 8 năng lượng chặt cây) + 3 năng lượng craft = **2 Wheat + ~11 năng lượng**
-(nếu 3 năng lượng craft là tính cho mỗi lần bấm với số lượng 1).
+→ 5 Cow Feed = 10 Wheat + 10 rau (≈ 40 năng lượng) + 15 năng lượng craft = **10 Wheat + ~55 năng lượng**
 
 ## 4. Trạng thái tài khoản lúc chụp
 
