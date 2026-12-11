@@ -78,22 +78,26 @@ Năng lượng craft tính **theo từng phần**: 3 năng lượng × số lư�
 
 ## 6. Giá vốn quy đổi ra gold (1 phần)
 
-Giả định: 1 hạt → 1 nông sản, chưa tính năng lượng trồng/thu hoạch (chưa có số liệu).
+Giả định: 1 hạt → 1 nông sản. **Trồng mỗi cây tốn 1 năng lượng** (hiện tại mọi cây đều 1 NL; nếu cây nào khác sẽ cập nhật ở đây).
+
+| Cây | Năng lượng trồng |
+|---|---|
+| Tất cả cây hiện có (Wheat, Carrot, Rice, Cabbage, Tomato, Corn, Eggplant, Cassava, Potato, Pumpkin, Chili, Sugarcane) | 1 |
 
 | Vật phẩm | Cách tính | Giá vốn (gold) |
 |---|---|---|
-| Wheat | 1 hạt 30 | 30 |
-| Carrot | 1 hạt 35 (bán ra được 49) | 35 |
-| Rice | 1 hạt 35 | 35 |
-| Wheat Flour | 5×30 + 3 NL×13 | 189 |
-| Carrot Flour | 5×35 + 39 | 214 |
-| Rice Flour | 5×35 + 39 | 214 |
-| Cow Feed | 2×30 + 2 rau×52 + 3 NL×13 | 203 |
+| Wheat | hạt 30 + 1 NL (13) | 43 |
+| Carrot | hạt 35 + 13 (bán ra 49 → chỉ lãi 1) | 48 |
+| Rice | hạt 35 + 13 | 48 |
+| Wheat Flour | 5×43 + 3 NL×13 | 254 |
+| Carrot Flour | 5×48 + 39 | 279 |
+| Rice Flour | 5×48 + 39 | 279 |
+| Cow Feed | 2×43 + 2 rau×52 + 3 NL×13 | 229 |
 
 ## 7. Delivery Orders (ví dụ 2026-12-11 18:40, giới hạn 8 chuyến/ngày)
 
 | Order | Yêu cầu | Giá vốn | Thưởng | Lãi |
 |---|---|---|---|---|
-| 1 | 2 Carrot Flour + 2 Rice Flour + 3 Wheat Flour | 1,423 | 2,693 gold + 53 XP | **+1,270** |
-| 2 | 18 Wheat + 2 Rice Flour + 3 Wheat Flour | 1,535 | 2,838 gold + 56 XP | **+1,303** |
-| 3 | 18 Wheat + 2 Carrot Flour + 3 Wheat Flour | 1,535 | 2,776 gold + 55 XP | **+1,241** |
+| 1 | 2 Carrot Flour + 2 Rice Flour + 3 Wheat Flour | 1,878 | 2,693 gold + 53 XP | **+815** |
+| 2 | 18 Wheat + 2 Rice Flour + 3 Wheat Flour | 2,094 | 2,838 gold + 56 XP | **+744** |
+| 3 | 18 Wheat + 2 Carrot Flour + 3 Wheat Flour | 2,094 | 2,776 gold + 55 XP | **+682** |
