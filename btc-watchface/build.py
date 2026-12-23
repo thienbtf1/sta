@@ -75,7 +75,7 @@ icon("icon_heart", heart); icon("icon_steps", shoe); icon("icon_battery", bolt)
 L = {"canvas":[S,S], "logo":[210,42], "date":{"week":[170,102],"day":[216,102],"slash":[244,102],"month":[258,102]},
      "hour":[[52,146],[134,146]], "colon":[222,146], "minute":[[250,146],[332,146]], "second":[[215,266],[233,266]],
      "heart":{"icon":[108,310],"value":[140,311],"digits":3}, "steps":{"icon":[256,310],"value":[288,311],"digits":5},
-     "battery":{"icon":[194,358],"value":[224,359],"ring":[0,0]}}
+     "battery":{"icon":[180,358],"value":[210,359],"ring":[0,0]}}
 json.dump(L, open(OUT+"/layout.json","w"), indent=1)
 def put(im, n, p): im.alpha_composite(Image.open(f"{A}/{n}.png").convert("RGBA"), tuple(p))
 def num(im, s, p, pre="small", w=14):
@@ -89,8 +89,8 @@ def compose(h="10", m="21", s="36", wk=0, dd="03", mm="01", hr="128", st="21000"
     put(im,"logo",L["logo"]); D=L["date"]; put(im,f"week_{wk}",D["week"]); num(im,dd,D["day"]); put(im,"slash",D["slash"]); num(im,mm,D["month"])
     for i in (0,1): put(im,f"hour_{h[i]}",L["hour"][i]); put(im,f"minute_{m[i]}",L["minute"][i]); put(im,f"sec_{s[i]}",L["second"][i])
     put(im,"colon",L["colon"])
-    for k, v in (("heart",hr),("steps",st),("battery",str(bat))): put(im,f"icon_{k}",L[k]["icon"]); num(im,v,L[k]["value"])
-    put(im,"percent",(L["battery"]["value"][0]+14*len(str(bat)), L["battery"]["value"][1])); return circle(im)
+    for k, v in (("heart",hr),("steps",st),("battery",str(bat))): put(im,f"icon_{k}",L[k]["icon"]); num(im,v,(L[k]["value"][0]+(14*(3-len(v)) if k=="battery" else 0),L[k]["value"][1]))
+    put(im,"percent",(L["battery"]["value"][0]+42, L["battery"]["value"][1])); return circle(im)
 def aod(h="10", m="21"):
     im = Image.open(f"{A}/aod_background.png").convert("RGBA")
     for i in (0,1): put(im,f"aod_{h[i]}",L["hour"][i]); put(im,f"aod_{m[i]}",L["minute"][i])
